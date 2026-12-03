@@ -1,0 +1,18 @@
+# Compiled files
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.a
+*.lib
+
+# Build directories
+build/
+Debug/
+Release/
+x64/
+
+# Local IDE settings
+.vs/
+.idea/
