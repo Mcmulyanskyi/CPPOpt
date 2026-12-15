@@ -1,6 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 project(CPPOpt LANGUAGES CXX)
 
+find_package(Doxygen QUIET)
+if(DOXYGEN_FOUND)
+    add_custom_target(docs
+        COMMAND "${DOXYGEN_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        COMMENT "Generating CPPOpt API documentation"
+        VERBATIM
+    )
+endif()
+
 add_library(optimization_core
     src/Point.cpp
     src/Matrix.cpp
