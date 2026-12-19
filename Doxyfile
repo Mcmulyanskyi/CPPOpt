@@ -1,10 +1,10 @@
 DOXYFILE_ENCODING       = UTF-8
 PROJECT_NAME           = CPPOpt
 PROJECT_BRIEF          = "Методы оптимизации: общее ядро, консоль и Qt Widgets"
-OUTPUT_DIRECTORY       = build/docs
+OUTPUT_DIRECTORY       = docs
 OUTPUT_LANGUAGE        = English
 INPUT_ENCODING         = UTF-8
-INPUT                  = docs include apps/gui
+INPUT                  = docs/mainpage.md include apps/gui
 FILE_PATTERNS          = *.h *.md
 RECURSIVE              = YES
 EXTRACT_ALL            = NO

@@ -1,4 +1,3 @@
-/**
 @mainpage CPPOpt: руководство и справочник
 
 @section overview Назначение
@@ -73,5 +72,4 @@ MainWindow связывает OptimizationSettingsWidget и FunctionPlotWidget.
 Команды сборки консоли, Qt-программы и CTest приведены в README.md репозитория.
 Для генерации этого справочника выполните из корня проекта `doxygen Doxyfile`
 или соберите цель CMake `docs`. Graphviz и LaTeX не требуются.
-Начальная страница: `build/docs/html/index.html`.
-*/
+Готовый HTML-справочник хранится в репозитории. Откройте `docs/html/index.html`.
