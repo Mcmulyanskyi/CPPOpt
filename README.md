@@ -16,7 +16,7 @@
 Требуется компилятор с поддержкой C++11. Пример для GCC и PowerShell:
 
 ```powershell
-g++ -std=c++11 -Wall -Wextra -Wpedantic -Iinclude main.cpp src/*.cpp -o optimizer.exe
+g++ -std=c++11 -Wall -Wextra -Wpedantic -Iinclude apps/console/main.cpp src/*.cpp -o optimizer.exe
 .\optimizer.exe
 ```
 
@@ -41,10 +41,10 @@ g++ -std=c++11 -Wall -Wextra -Wpedantic -Iinclude optimizer_checks.cpp src/*.cpp
 
 - `include/` — объявления классов и интерфейсов, каждый в своём `.h`.
 - `src/` — реализации методов в соответствующих `.cpp`.
-- `main.cpp` — консольное меню и вывод результатов.
+- `apps/console/` — консольное меню, вывод результатов и настройки сборки консоли.
 - `apps/gui/` — приложение Qt Widgets и проверки графического интерфейса.
 - `optimizer_checks.cpp` — проверки общего ядра без подключения `main.cpp`.
-- `CMakeLists.txt` — библиотека `optimization_core`, консольная программа и проверки.
+- `CMakeLists.txt` — библиотека `optimization_core`, выбор приложений и проверки.
 
 Математические объекты: `Point`, `Matrix`. Области: `AbstractArea`, `RectArea`,
 `BallArea`. Функции: `AbstractFunction`, `QuadraticFunction`. Методы:
@@ -54,6 +54,10 @@ g++ -std=c++11 -Wall -Wextra -Wpedantic -Iinclude optimizer_checks.cpp src/*.cpp
 
 Ядро не зависит от консольного или графического интерфейса. Обе программы
 подключают `optimization_core`; график использует траекторию из `OptimizationResult`.
+
+У каждого приложения есть свой `main.cpp` и `CMakeLists.txt`. Корневой CMake
+позволяет собрать консоль, графику или обе программы, используя параметры
+`CPPOPT_BUILD_CONSOLE` (по умолчанию `ON`) и `CPPOPT_BUILD_GUI` (по умолчанию `OFF`).
 
 Сборка через CMake для MinGW (GCC):
 
@@ -91,6 +95,23 @@ ctest --test-dir build/qt-ucrt --output-on-failure
 Консольная программа: `.\build\qt-ucrt\optimizer.exe`.
 Исполняемые файлы и каталог сборки исключены из Git через `.gitignore`.
 Для запуска GUI без установленного Qt потребуется отдельный архив с DLL и плагинами.
+
+### Независимая сборка приложений
+
+С тем же комплектом MSYS2 UCRT64 можно использовать отдельные каталоги сборки:
+
+```powershell
+$env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
+cmake -S . -B build/console -G Ninja -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe -DCPPOPT_BUILD_CONSOLE=ON -DCPPOPT_BUILD_GUI=OFF
+cmake --build build/console
+.\build\console\optimizer.exe
+```
+
+```powershell
+cmake -S . -B build/gui -G Ninja -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64 -DCPPOPT_BUILD_CONSOLE=OFF -DCPPOPT_BUILD_GUI=ON
+cmake --build build/gui
+.\build\gui\apps\gui\optimizer_gui.exe
+```
 
 Альтернативный вариант установки:
 
