@@ -8,5 +8,6 @@ var struct_state =
     [ "last_improvement", "struct_state.html#ae2e33d8df29892fec655b1ddcdd04667", null ],
     [ "prev_func", "struct_state.html#a5b96a88c16337b624825c13c10a10e81", null ],
     [ "prevPoint", "struct_state.html#a7c9845d5dcee83cc58bcb9d92bc35536", null ],
-    [ "projected_grad_norm", "struct_state.html#ab0e92b18b05633b0db848c82a38cbfe3", null ]
+    [ "projected_grad_norm", "struct_state.html#ab0e92b18b05633b0db848c82a38cbfe3", null ],
+    [ "small_changes", "struct_state.html#a4b27a698df4e093c71b36e92bff0a1f9", null ]
 ];

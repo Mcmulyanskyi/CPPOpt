@@ -16,4 +16,5 @@ struct State {
     double projected_grad_norm = 0; ///< Норма проецированного градиента с текущим lr.
     std::size_t iter = 0; ///< Число шагов, включая отклонённые предложения.
     std::size_t last_improvement = 0; ///< Номер последнего строгого улучшения best_func.
+    std::size_t small_changes = 0; ///< Число последовательных изменений функции меньше допуска.
 };

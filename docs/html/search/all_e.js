@@ -5,6 +5,7 @@ var searchData=
   ['recommendedstep_2',['recommendedStep',['../struct_function_info.html#af2b6166066e99b455bd7ee6b1313dfe3',1,'FunctionInfo']]],
   ['rectarea_3',['RectArea',['../class_rect_area.html',1,'RectArea'],['../class_rect_area.html#a4784e2f552c41db3016d20d1c4e49cd9',1,'RectArea::RectArea()']]],
   ['rectarea_2eh_4',['RectArea.h',['../_rect_area_8h.html',1,'']]],
-  ['runrequested_5',['runRequested',['../class_optimization_settings_widget.html#a9d53fea31b96a18c40c4fc658e74980c',1,'OptimizationSettingsWidget']]],
-  ['runsettings_6',['RunSettings',['../struct_run_settings.html',1,'']]]
+  ['referenceminima2d_5',['referenceMinima2D',['../namespace_optimization_catalog.html#ae0da0809358cc1507499fa21dd82612e',1,'OptimizationCatalog']]],
+  ['runrequested_6',['runRequested',['../class_optimization_settings_widget.html#a9d53fea31b96a18c40c4fc658e74980c',1,'OptimizationSettingsWidget']]],
+  ['runsettings_7',['RunSettings',['../struct_run_settings.html',1,'']]]
 ];

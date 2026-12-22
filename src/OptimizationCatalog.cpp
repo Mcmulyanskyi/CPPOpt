@@ -19,6 +19,7 @@ public:
     std::string name() const override { return "Iteration limit"; }
 };
 Point point(std::initializer_list<double> values) { return Point(std::vector<double>(values)); }
+
 }
 
 const std::vector<FunctionInfo>& OptimizationCatalog::functions() {
@@ -72,6 +73,23 @@ std::shared_ptr<const AbstractFunction> OptimizationCatalog::createFunction(Func
     throw std::invalid_argument("Unknown function");
 }
 
+std::vector<Point> OptimizationCatalog::referenceMinima2D(FunctionId id) {
+    switch (id) {
+    case FunctionId::Saddle2D:
+        return {}; // Unbounded below on R^2.
+    case FunctionId::Convex2D:
+        return {point({1,1})};
+    case FunctionId::Himmelblau:
+        // The four unconstrained global minima solve both squared terms = 0.
+        return {point({3,2}),
+                point({-2.805118086952745,3.131312518250573}),
+                point({-3.779310253377747,-3.283185991286170}),
+                point({3.584428340330492,-1.848126526964404})};
+    default:
+        throw std::invalid_argument("Reference minima require a 2D function");
+    }
+}
+
 std::unique_ptr<AbstractOptimizer> OptimizationCatalog::createOptimizer(MethodId id, unsigned int seed, double probability) {
     switch (id) {
     case MethodId::RandomSearch: return std::unique_ptr<AbstractOptimizer>(new StochasticOptimizer(seed,probability));
@@ -85,7 +103,7 @@ std::unique_ptr<AbstractStopCriterion> OptimizationCatalog::createCriterion(
     switch (id) {
     case CriterionId::NoImprovement: return std::unique_ptr<AbstractStopCriterion>(new NoImprovementCriterion(patience));
     case CriterionId::GradientNorm: return std::unique_ptr<AbstractStopCriterion>(new GradientNormCriterion(tolerance));
-    case CriterionId::FunctionChange: return std::unique_ptr<AbstractStopCriterion>(new FunctionChangeCriterion(tolerance));
+    case CriterionId::FunctionChange: return std::unique_ptr<AbstractStopCriterion>(new FunctionChangeCriterion(tolerance, patience));
     case CriterionId::IterationLimit: return std::unique_ptr<AbstractStopCriterion>(new IterationCriterion(limit));
     }
     throw std::invalid_argument("Unknown criterion");

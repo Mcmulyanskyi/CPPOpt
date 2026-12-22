@@ -72,7 +72,25 @@ void FunctionPlotWidget::setTrajectory(const std::vector<Point>& points) {
     for (const Point& point : points)
         if (point.getDim() != 2 || !std::isfinite(point[0]) || !std::isfinite(point[1]))
             throw std::invalid_argument("Trajectory requires finite 2D points");
+    if (!points.empty()) {
+        const Point& end = points.back();
+        resultText_ = QString("x = %1\ny = %2\nf = %3\nIterations = %4")
+            .arg(end[0], 0, 'g', 7).arg(end[1], 0, 'g', 7)
+            .arg((*function_)(end), 0, 'g', 7)
+            .arg(static_cast<qulonglong>(points.size()-1));
+    }
     trajectory_ = points;
+    update();
+}
+
+void FunctionPlotWidget::setReferenceMinima(const std::vector<Point>& points) {
+    std::vector<Point> visible;
+    for (const Point& point : points) {
+        if (point.getDim() != 2 || !std::isfinite(point[0]) || !std::isfinite(point[1]))
+            throw std::invalid_argument("Reference minimum must be a finite 2D point");
+        if (bounds_.contains(QPointF(point[0], point[1]))) visible.push_back(point);
+    }
+    referenceMinima_ = std::move(visible);
     update();
 }
 
@@ -84,6 +102,7 @@ void FunctionPlotWidget::setProblem(std::shared_ptr<const AbstractFunction> func
     contours_ = std::move(prepared.contours_);
     selected_ = prepared.selected_;
     trajectory_.clear();
+    referenceMinima_.clear();
     update();
 }
 
@@ -124,6 +143,44 @@ void FunctionPlotWidget::paintEvent(QPaintEvent*) {
     p.setClipRect(r);
     std::vector<QRectF> occupied;
     const QFontMetricsF metrics(p.font());
+    const QPointF marker = toPixel(selected_);
+    constexpr int minimumRadius = 15;
+    constexpr int minimumMarkerExtent = minimumRadius + 3;
+    const QColor minimumColor(45, 230, 105);
+    for (const Point& point : referenceMinima_)
+        occupied.emplace_back(toPixel({point[0],point[1]}) - QPointF(minimumMarkerExtent,minimumMarkerExtent),
+                              QSizeF(2*minimumMarkerExtent,2*minimumMarkerExtent));
+    QPointF finish;
+    QRectF resultBox;
+    if (!trajectory_.empty()) {
+        const Point& end = trajectory_.back();
+        finish = toPixel({end[0], end[1]});
+        const QSizeF size = metrics.boundingRect(QRectF(), Qt::AlignLeft, resultText_).size()
+                          + QSizeF(18, 12);
+        const double left = std::clamp(finish.x() - size.width()/2, r.left()+4,
+                                       std::max(r.left()+4, r.right()-size.width()-4));
+        const int labelGap = minimumMarkerExtent + 6;
+        resultBox = QRectF(QPointF(left, finish.y()-size.height()-labelGap), size);
+        const QRectF below = resultBox.translated(0, size.height()+2*labelGap);
+        const auto coversMinimum = [&occupied](const QRectF& box) {
+            return std::any_of(occupied.begin(), occupied.end(),
+                [&box](const QRectF& minimum) { return box.intersects(minimum); });
+        };
+        // Prefer the side opposite the incoming trajectory.
+        QPointF previous = marker;
+        for (auto it = trajectory_.rbegin(); it != trajectory_.rend(); ++it) {
+            previous = toPixel({(*it)[0], (*it)[1]});
+            if ((previous - finish).manhattanLength() > 10) break;
+        }
+        if (resultBox.top() < r.top()+4 ||
+            (below.bottom() <= r.bottom()-4 &&
+             ((coversMinimum(resultBox) && !coversMinimum(below)) ||
+              resultBox.adjusted(-8,-8,8,8).contains(marker) ||
+              (previous.y() < finish.y() && !below.adjusted(-8,-8,8,8).contains(marker)))))
+            resultBox = below;
+        occupied.push_back(resultBox);
+        occupied.emplace_back(finish - QPointF(7,7), QSizeF(14,14));
+    }
     std::size_t begin = 0;
     while (begin < contours_.size()) {
         const double level = contours_[begin].level;
@@ -142,7 +199,7 @@ void FunctionPlotWidget::paintEvent(QPaintEvent*) {
                                            (segment.y1+segment.y2)/2});
             const QRectF label(center-QPointF(size.width()/2,size.height()/2), size);
             if (!r.adjusted(8,8,-8,-8).contains(label)) continue;
-            if (label.adjusted(-9,-9,9,9).contains(toPixel(selected_))) continue;
+            if (label.adjusted(-9,-9,9,9).contains(marker)) continue;
             bool overlaps = false;
             for (const auto& previous : occupied)
                 if (previous.adjusted(-10,-8,10,8).intersects(label)) {
@@ -177,17 +234,38 @@ void FunctionPlotWidget::paintEvent(QPaintEvent*) {
     p.setBrush(QColor(255,190,50));
     for (const auto& point : trajectory_)
         p.drawEllipse(toPixel({point[0],point[1]}), 2, 2);
+    const QColor resultColor(255, 75, 190);
     if (!trajectory_.empty()) {
-        p.setPen(QPen(Qt::white, 2));
-        p.setBrush(QColor(30,180,90));
-        const Point& end = trajectory_.back();
-        p.drawEllipse(toPixel({end[0],end[1]}), 6, 6);
+        p.setPen(QPen(resultColor, 2));
+        p.setBrush(QColor(20,35,60,240));
+        p.drawRoundedRect(resultBox, 5, 5);
+        p.setPen(Qt::white);
+        p.drawText(resultBox.adjusted(9,6,-9,-6), Qt::AlignLeft | Qt::AlignVCenter, resultText_);
     }
     p.restore();
-    const QPointF marker = toPixel(selected_);
+    // Mark the exact center of each reference minimum.
+    p.setPen(Qt::NoPen);
+    p.setBrush(minimumColor);
+    for (const Point& point : referenceMinima_)
+        p.drawEllipse(toPixel({point[0],point[1]}), 3, 3);
+    if (!trajectory_.empty()) {
+        p.setPen(QPen(Qt::white, 2));
+        p.setBrush(resultColor);
+        p.drawEllipse(finish, 6, 6);
+    }
     p.setPen(QPen(Qt::white, 2));
     p.setBrush(QColor(220, 40, 40));
-    p.drawEllipse(marker, 6, 6);
+    const int radius = !trajectory_.empty() && (marker-finish).manhattanLength() < 5 ? 3 : 6;
+    p.drawEllipse(marker, radius, radius);
+    // Keep the outline visible over the trajectory, start and result markers.
+    p.setBrush(Qt::NoBrush);
+    for (const Point& point : referenceMinima_) {
+        const QPointF center = toPixel({point[0],point[1]});
+        p.setPen(QPen(QColor(20,35,60), 5));
+        p.drawEllipse(center, minimumRadius, minimumRadius);
+        p.setPen(QPen(minimumColor, 3));
+        p.drawEllipse(center, minimumRadius, minimumRadius);
+    }
 }
 
 void FunctionPlotWidget::mousePressEvent(QMouseEvent* event) {

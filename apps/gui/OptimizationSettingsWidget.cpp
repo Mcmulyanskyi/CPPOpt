@@ -77,7 +77,7 @@ OptimizationSettingsWidget::OptimizationSettingsWidget(QWidget* parent) : QWidge
     tolerance_ = real(stop,"Tolerance","tolerance",0.00001,0.000000000001,100,12);
     patience_ = integer(stop,"Patience","patience",3000,1,100000);
     limit_ = integer(stop,"Iteration limit (always)","iterationLimit",30000,1,100000);
-    auto* note = new QLabel("Function change compares consecutive values; random search may stop on a rejected proposal. Nesterov may stop at the saddle (0,0).",this);
+    auto* note = new QLabel("Function change stops after Patience consecutive steps with |change| below Tolerance. Rejected proposals count as zero change. Nesterov may stop at the saddle (0,0).",this);
     note->setWordWrap(true);
     layout->addWidget(note);
     auto* preview = new QPushButton("Apply function and area",this);
@@ -119,7 +119,7 @@ void OptimizationSettingsWidget::updateControls() {
     probability_->setEnabled(random);
     seed_->setEnabled(random);
     tolerance_->setEnabled(criterion_->currentIndex() == 1 || criterion_->currentIndex() == 2);
-    patience_->setEnabled(criterion_->currentIndex() == 0);
+    patience_->setEnabled(criterion_->currentIndex() == 0 || criterion_->currentIndex() == 2);
 }
 
 QPointF OptimizationSettingsWidget::startPoint() const { return {x0_->value(),y0_->value()}; }
@@ -139,8 +139,8 @@ RunSettings OptimizationSettingsWidget::settings() const {
     result.bounds = bounds;
     result.start = startPoint();
     result.maxIterations = limit_->value();
-    result.function = OptimizationCatalog::createFunction(
-        static_cast<FunctionId>(function_->currentData().toInt()));
+    result.functionId = static_cast<FunctionId>(function_->currentData().toInt());
+    result.function = OptimizationCatalog::createFunction(result.functionId);
     const auto methodId = static_cast<MethodId>(method_->currentData().toInt());
     result.optimizer = OptimizationCatalog::createOptimizer(methodId, seed_->value(), probability_->value());
     result.step = methodId == MethodId::RandomSearch ? radius_->value() : step_->value();

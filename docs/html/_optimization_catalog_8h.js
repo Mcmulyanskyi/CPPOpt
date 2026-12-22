@@ -26,5 +26,6 @@ var _optimization_catalog_8h =
     [ "OptimizationCatalog::criteria", "namespace_optimization_catalog.html#abb06f4e05d702462b5382f0e4c0d4606", null ],
     [ "OptimizationCatalog::functionInfo", "namespace_optimization_catalog.html#ada0ab1665895d52776dfaf4313657086", null ],
     [ "OptimizationCatalog::functions", "namespace_optimization_catalog.html#a1cfb33da472cba1196d22ba9cdcc5613", null ],
-    [ "OptimizationCatalog::methods", "namespace_optimization_catalog.html#a2d560750c74956540f853502756ceed7", null ]
+    [ "OptimizationCatalog::methods", "namespace_optimization_catalog.html#a2d560750c74956540f853502756ceed7", null ],
+    [ "OptimizationCatalog::referenceMinima2D", "namespace_optimization_catalog.html#ae0da0809358cc1507499fa21dd82612e", null ]
 ];

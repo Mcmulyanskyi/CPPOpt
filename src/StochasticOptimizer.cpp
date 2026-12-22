@@ -9,9 +9,7 @@ void StochasticOptimizer::initialize()  {
         state.cur_grad = current_function_->grad(state.curPoint);
     }
 
-void StochasticOptimizer::step(double radius)  {
-        std::bernoulli_distribution chooseGlobal(global_probability_);
-        Point candidate = chooseGlobal(generator_)
+void StochasticOptimizer::step(double radius)  { std::bernoulli_distribution chooseGlobal(global_probability_);Point candidate = chooseGlobal(generator_)
             ? current_area_->randomPoint(generator_)
             : BallArea(state.curPoint, radius).randomPoint(generator_);
 
@@ -30,8 +28,7 @@ void StochasticOptimizer::step(double radius)  {
         ++state.iter;
     }
 
-StochasticOptimizer::StochasticOptimizer(unsigned int seed, double globalProbability)
-        : generator_(seed), global_probability_(globalProbability) {
+StochasticOptimizer::StochasticOptimizer(unsigned int seed, double globalProbability): generator_(seed), global_probability_(globalProbability) {
         if (!std::isfinite(globalProbability) || globalProbability < 0 || globalProbability > 1)
             throw std::invalid_argument("Probability must be in [0, 1]");
     }

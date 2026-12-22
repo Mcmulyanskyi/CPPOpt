@@ -7,6 +7,7 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QScrollArea>
+#include <QStringList>
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     setWindowTitle("CPPOpt");
@@ -17,13 +18,32 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     auto initial = panel->settings();
     auto* plot = new FunctionPlotWidget(initial.function,initial.bounds,central);
     auto* left = new QVBoxLayout;
-    auto* legend = new QLabel("White: level curves | Orange: trajectory | Red: start | Green: result",central);
+    auto* legend = new QLabel("White: level curves | Orange: trajectory | Red: start | Pink: result | Green circle: unconstrained global minimum",central);
     legend->setWordWrap(true);
+    auto* referenceLabel = new QLabel(central);
+    referenceLabel->setWordWrap(true);
+    auto showReferenceMinima = [plot,referenceLabel](const RunSettings& settings) {
+        const auto minima = OptimizationCatalog::referenceMinima2D(settings.functionId);
+        plot->setReferenceMinima(minima);
+        QStringList outside;
+        for (const Point& point : minima)
+            if (!settings.bounds.contains(QPointF(point[0],point[1])))
+                outside << QString("(%1, %2)").arg(point[0],0,'g',7).arg(point[1],0,'g',7);
+        if (minima.empty())
+            referenceLabel->setText("No isolated global minimum on the entire plane.");
+        else if (!outside.isEmpty())
+            referenceLabel->setText("Global minima outside the map: " + outside.join(", "));
+        else
+            referenceLabel->clear();
+        referenceLabel->setVisible(!referenceLabel->text().isEmpty());
+    };
+    showReferenceMinima(initial);
     auto* resultLabel = new QLabel("Select parameters and click Run.",central);
     resultLabel->setObjectName("optimizationResult");
     resultLabel->setWordWrap(true);
     resultLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     left->addWidget(legend);
+    left->addWidget(referenceLabel);
     left->addWidget(plot,1);
     left->addWidget(resultLabel);
     layout->addLayout(left,1);
@@ -47,10 +67,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(plot,&FunctionPlotWidget::startPointChanged,this,[resultLabel](double,double) {
         resultLabel->setText("Starting point changed. Click Run.");
     });
-    auto execute = [panel,plot,resultLabel](bool run) {
+    auto execute = [panel,plot,resultLabel,showReferenceMinima](bool run) {
         try {
             auto settings = panel->settings();
             plot->setProblem(settings.function,settings.bounds);
+            showReferenceMinima(settings);
             plot->setStartPoint(settings.start);
             if (!run) {
                 resultLabel->setText("Map updated. Select a starting point or click Run.");

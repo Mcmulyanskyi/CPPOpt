@@ -9,6 +9,7 @@
 #include "AbstractFunction.h"
 #include "AbstractStopCriterion.h"
 #include "AbstractOptimizer.h"
+#include "OptimizationCatalog.h"
 #include <memory>
 
 class QComboBox;
@@ -17,6 +18,7 @@ class QSpinBox;
 
 /** @brief Проверенные настройки одного запуска графической программы. */
 struct RunSettings {
+    FunctionId functionId; ///< Идентификатор встроенной функции.
     std::shared_ptr<const AbstractFunction> function; ///< Выбранная функция.
     std::unique_ptr<AbstractOptimizer> optimizer; ///< Новый экземпляр метода.
     std::unique_ptr<AbstractStopCriterion> criterion; ///< Новый экземпляр критерия.

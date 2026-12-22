@@ -92,6 +92,8 @@ void runOnce(const FunctionInfo& info) {
         patience = readNumber<int>("Iterations without improvement",3000,1,100000);
     if (criterionId == CriterionId::GradientNorm || criterionId == CriterionId::FunctionChange)
         tolerance = readNumber<double>("Tolerance",1e-5,1e-12,1e6);
+    if (criterionId == CriterionId::FunctionChange)
+        patience = readNumber<int>("Consecutive steps with |change| below tolerance",3000,1,100000);
     int limit = readNumber<int>("Maximum iterations",random?30000:10000,1,100000);
     auto function = OptimizationCatalog::createFunction(info.id);
     auto optimizer = OptimizationCatalog::createOptimizer(method,seed,probability);

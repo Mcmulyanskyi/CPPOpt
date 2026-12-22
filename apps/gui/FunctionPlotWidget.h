@@ -27,6 +27,8 @@ public:
     QPointF toPixel(const QPointF& point) const;
     /** @brief Копирует траекторию. Пустой список очищает её. @throws std::invalid_argument При неконечных или не двумерных точках. */
     void setTrajectory(const std::vector<Point>& points);
+    /** @brief Устанавливает маркеры известных минимумов, показывая только видимые точки. */
+    void setReferenceMinima(const std::vector<Point>& points);
     /** @brief Перестраивает сетку и изолинии; очищает траекторию и ставит старт в центр новой области. */
     void setProblem(std::shared_ptr<const AbstractFunction> function, const QRectF& bounds);
     /** @brief Меняет маркер и очищает траекторию без отправки сигнала. @throws std::invalid_argument Если точка вне отображаемой области. */
@@ -49,6 +51,8 @@ private:
     QImage map_;
     std::vector<ContourSegment> contours_;
     std::vector<Point> trajectory_;
+    std::vector<Point> referenceMinima_;
+    QString resultText_;
     /** @brief Вычисляет сетку 240 на 240, цвета и 15 внутренних уровней. */
     void buildMap();
 };

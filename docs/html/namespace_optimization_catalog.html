@@ -138,6 +138,9 @@ const std::vector&lt; <a class="el" href="struct_criterion_info.html">CriterionI
 <tr class="memdesc:ada0ab1665895d52776dfaf4313657086"><td class="mdescLeft">&#160;</td><td class="mdescRight">Находит описание по id.  <br /></td></tr>
 <tr class="memitem:afd9e5e55973fae2e340b9dd95880c298" id="r_afd9e5e55973fae2e340b9dd95880c298"><td class="memItemLeft">std::shared_ptr&lt; const <a class="el" href="class_abstract_function.html">AbstractFunction</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afd9e5e55973fae2e340b9dd95880c298">createFunction</a> (<a class="el" href="_optimization_catalog_8h.html#aeadd8a6ad0a99e4d16b9a6352a9b2660">FunctionId</a> id)</td></tr>
 <tr class="memdesc:afd9e5e55973fae2e340b9dd95880c298"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт неизменяемую функцию по id.  <br /></td></tr>
+<tr class="memitem:ae0da0809358cc1507499fa21dd82612e" id="r_ae0da0809358cc1507499fa21dd82612e"><td class="memItemLeft"><a id="ae0da0809358cc1507499fa21dd82612e" name="ae0da0809358cc1507499fa21dd82612e"></a>
+std::vector&lt; <a class="el" href="class_point.html">Point</a> &gt;&#160;</td><td class="memItemRight"><b>referenceMinima2D</b> (<a class="el" href="_optimization_catalog_8h.html#aeadd8a6ad0a99e4d16b9a6352a9b2660">FunctionId</a> id)</td></tr>
+<tr class="memdesc:ae0da0809358cc1507499fa21dd82612e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Известные глобальные минимумы на всей плоскости. Пустой список, если глобальных минимумов нет или их бесконечно много. <br /></td></tr>
 <tr class="memitem:a155dc1001e953986f30042233f4a5f1d" id="r_a155dc1001e953986f30042233f4a5f1d"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_abstract_optimizer.html">AbstractOptimizer</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a155dc1001e953986f30042233f4a5f1d">createOptimizer</a> (<a class="el" href="_optimization_catalog_8h.html#a0b43e8e9b1dabec16da42e54b07f12eb">MethodId</a> id, unsigned int seed=42, double globalProbability=0.2)</td></tr>
 <tr class="memdesc:a155dc1001e953986f30042233f4a5f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт новый оптимизатор.  <br /></td></tr>
 <tr class="memitem:a1477f04ef4f855ceb1c118f13d345751" id="r_a1477f04ef4f855ceb1c118f13d345751"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_abstract_stop_criterion.html">AbstractStopCriterion</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1477f04ef4f855ceb1c118f13d345751">createCriterion</a> (<a class="el" href="_optimization_catalog_8h.html#ad443b60cf937a959dadf7c18fe0be719">CriterionId</a> id, double tolerance, std::size_t patience, std::size_t iterationLimit)</td></tr>
@@ -180,7 +183,7 @@ const std::vector&lt; <a class="el" href="struct_criterion_info.html">CriterionI
   <table class="params">
     <tr><td class="paramname">id</td><td>Тип критерия. </td></tr>
     <tr><td class="paramname">tolerance</td><td>Положительная точность для градиента или изменения функции. </td></tr>
-    <tr><td class="paramname">patience</td><td>Положительное число шагов без улучшений. </td></tr>
+    <tr><td class="paramname">patience</td><td>Число шагов подряд без улучшений или с малым изменением функции. </td></tr>
     <tr><td class="paramname">iterationLimit</td><td>Положительный предел числа шагов. </td></tr>
   </table>
   </dd>

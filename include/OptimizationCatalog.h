@@ -27,7 +27,7 @@ enum class MethodId {
 enum class CriterionId {
     NoImprovement, ///< Число шагов без улучшения.
     GradientNorm, ///< Норма проецированного градиента.
-    FunctionChange, ///< Изменение двух соседних значений.
+    FunctionChange, ///< Серия малых изменений функции.
     IterationLimit ///< Только обязательный лимит шагов.
 };
 
@@ -64,6 +64,8 @@ namespace OptimizationCatalog {
     const FunctionInfo& functionInfo(FunctionId id);
     /** @brief Создаёт неизменяемую функцию по id. @throws std::invalid_argument При неизвестном id. */
     std::shared_ptr<const AbstractFunction> createFunction(FunctionId id);
+    /** @brief Известные глобальные минимумы на всей плоскости. Пустой список, если глобальных минимумов нет или их бесконечно много. */
+    std::vector<Point> referenceMinima2D(FunctionId id);
     /** @brief Создаёт новый оптимизатор.
      * @param id Метод поиска.
      * @param seed Начальное состояние генератора случайного метода.
@@ -76,7 +78,7 @@ namespace OptimizationCatalog {
     /** @brief Создаёт выбранный критерий; параметры остальных критериев игнорируются.
      * @param id Тип критерия.
      * @param tolerance Положительная точность для градиента или изменения функции.
-     * @param patience Положительное число шагов без улучшений.
+     * @param patience Число шагов подряд без улучшений или с малым изменением функции.
      * @param iterationLimit Положительный предел числа шагов.
      * @return Новый объект критерия.
      * @throws std::invalid_argument При неизвестном id или неверном используемом параметре.

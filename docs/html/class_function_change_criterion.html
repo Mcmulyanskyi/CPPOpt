@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_function
 </div><!--header-->
 <div class="contents">
 
-<p>Остановка при abs(f_k - f_(k-1)) &lt; tolerance после хотя бы одного шага.  
+<p>Остановка после patience шагов подряд с abs(f_k - f_(k-1)) &lt; tolerance.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_function_change_criterion_8h_source.html">FunctionChangeCriterion.h</a>&gt;</code></p>
@@ -136,8 +136,10 @@ Inheritance diagram for FunctionChangeCriterion:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a80d502d8116bbbb5894c46ff97b43188" id="r_a80d502d8116bbbb5894c46ff97b43188"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a80d502d8116bbbb5894c46ff97b43188">FunctionChangeCriterion</a> (double tolerance)</td></tr>
-<tr class="memdesc:a80d502d8116bbbb5894c46ff97b43188"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задаёт конечную положительную tolerance.  <br /></td></tr>
+<tr class="memitem:a271bea786112ae59d448b5a20f18c8e9" id="r_a271bea786112ae59d448b5a20f18c8e9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a271bea786112ae59d448b5a20f18c8e9">FunctionChangeCriterion</a> (double tolerance, std::size_t patience=1)</td></tr>
+<tr class="memdesc:a271bea786112ae59d448b5a20f18c8e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задаёт положительные допуск и длину серии.  <br /></td></tr>
+<tr class="memitem:aa9cd879ed36f9cd293bc2e7f3210d645" id="r_aa9cd879ed36f9cd293bc2e7f3210d645"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9cd879ed36f9cd293bc2e7f3210d645">update</a> (<a class="el" href="struct_state.html">State</a> &amp;s) const override</td></tr>
+<tr class="memdesc:aa9cd879ed36f9cd293bc2e7f3210d645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Увеличивает длину серии или сбрасывает её при достижении порога.  <br /></td></tr>
 <tr class="memitem:abff8b6b0f8eadeb339cd0ceae5e21e07" id="r_abff8b6b0f8eadeb339cd0ceae5e21e07"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abff8b6b0f8eadeb339cd0ceae5e21e07">stop</a> (const <a class="el" href="struct_state.html">State</a> &amp;s) const override</td></tr>
 <tr class="memdesc:abff8b6b0f8eadeb339cd0ceae5e21e07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Проверяет выполнение критерия по переданному состоянию.  <br /></td></tr>
 <tr class="memitem:a15f866381405f57648f7c3a568707ab5" id="r_a15f866381405f57648f7c3a568707ab5"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a15f866381405f57648f7c3a568707ab5">name</a> () const override</td></tr>
@@ -151,13 +153,13 @@ virtual&#160;</td><td class="memItemRight"><b>~AbstractStopCriterion</b> ()=defa
 <tr class="memdesc:abedc22eca8097a6a278bc4c555551ac2 pub_methods_class_abstract_stop_criterion"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор интерфейса. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Остановка при abs(f_k - f_(k-1)) &lt; tolerance после хотя бы одного шага. </p>
-<dl class="section note"><dt>Note</dt><dd>При отклонённом случайном предложении разность равна нулю. Это сравнение соседних значений, а не неоднозначный критерий с j из конспекта. </dd></dl>
+<div class="textblock"><p>Остановка после patience шагов подряд с abs(f_k - f_(k-1)) &lt; tolerance. </p>
+<dl class="section note"><dt>Note</dt><dd>Отклонённое предложение даёт одно нулевое изменение. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_function_change_criterion_8h_source.html#l00011">11</a> of file <a class="el" href="_function_change_criterion_8h_source.html">FunctionChangeCriterion.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_function_change_criterion_8h_source.html#l00010">10</a> of file <a class="el" href="_function_change_criterion_8h_source.html">FunctionChangeCriterion.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a80d502d8116bbbb5894c46ff97b43188" name="a80d502d8116bbbb5894c46ff97b43188"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80d502d8116bbbb5894c46ff97b43188">&#9670;&#160;</a></span>FunctionChangeCriterion()</h2>
+<a id="a271bea786112ae59d448b5a20f18c8e9" name="a271bea786112ae59d448b5a20f18c8e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271bea786112ae59d448b5a20f18c8e9">&#9670;&#160;</a></span>FunctionChangeCriterion()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -168,8 +170,12 @@ virtual&#160;</td><td class="memItemRight"><b>~AbstractStopCriterion</b> ()=defa
         <tr>
           <td class="memname">FunctionChangeCriterion::FunctionChangeCriterion </td>
           <td>(</td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>tolerance</em></span></td><td>)</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>tolerance</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>patience</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -179,10 +185,10 @@ virtual&#160;</td><td class="memItemRight"><b>~AbstractStopCriterion</b> ()=defa
 </table>
 </div><div class="memdoc">
 
-<p>Задаёт конечную положительную tolerance. </p>
+<p>Задаёт положительные допуск и длину серии. </p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::invalid_argument</td><td>При неверной точности. </td></tr>
+    <tr><td class="paramname">std::invalid_argument</td><td>При неверных параметрах. </td></tr>
   </table>
   </dd>
 </dl>
@@ -245,6 +251,35 @@ virtual&#160;</td><td class="memItemRight"><b>~AbstractStopCriterion</b> ()=defa
 <p>Проверяет выполнение критерия по переданному состоянию. </p>
 
 <p>Implements <a class="el" href="class_abstract_stop_criterion.html#a077a9f13e37c517481ac2df4b72537a2">AbstractStopCriterion</a>.</p>
+
+</div>
+</div>
+<a id="aa9cd879ed36f9cd293bc2e7f3210d645" name="aa9cd879ed36f9cd293bc2e7f3210d645"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9cd879ed36f9cd293bc2e7f3210d645">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FunctionChangeCriterion::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_state.html">State</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Увеличивает длину серии или сбрасывает её при достижении порога. </p>
+
+<p>Reimplemented from <a class="el" href="class_abstract_stop_criterion.html#a115b600dc871aa3e664daf533dcce6de">AbstractStopCriterion</a>.</p>
 
 </div>
 </div>

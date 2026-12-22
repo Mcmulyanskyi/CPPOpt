@@ -53,6 +53,24 @@ int main(int argc, char** argv) {
     }
     require(ContourBuilder::build({1,1,1,1},2,2,0,0,1,1,{1}).empty());
     const QImage before = plot.grab().toImage();
+    plot.setReferenceMinima({Point(std::vector<double>{3,2})});
+    require(plot.grab().toImage() == before);
+    plot.setReferenceMinima({Point(std::vector<double>{1,-1})});
+    require(plot.grab().toImage() != before);
+    plot.setReferenceMinima({Point(std::vector<double>{0,0})});
+    for (double x : {0.0, 0.02}) {
+        plot.setTrajectory({Point(std::vector<double>{-1,1}),
+                            Point(std::vector<double>{x,0})});
+        const QImage overlap = plot.grab().toImage();
+        const auto colorAt = [&overlap](const QPointF& pixel) {
+            return overlap.pixelColor((pixel * overlap.devicePixelRatio()).toPoint());
+        };
+        const QPointF minimum = plot.toPixel({0,0});
+        require(colorAt(minimum + QPointF(0,-15)) == QColor(45,230,105));
+        require(colorAt(minimum + QPointF(0,15)) == QColor(45,230,105));
+        require(colorAt(plot.toPixel({x,0})) == QColor(255,75,190));
+    }
+    plot.setReferenceMinima({});
     plot.setTrajectory({Point(std::vector<double>{-1,1}),
                         Point(std::vector<double>{0.2,0.4}),
                         Point(std::vector<double>{0.7,-0.5})});
@@ -92,6 +110,14 @@ int main(int argc, char** argv) {
     auto* functionChoice = window.findChild<QComboBox*>("functionChoice");
     auto* criterionChoice = window.findChild<QComboBox*>("criterionChoice");
     auto* limit = window.findChild<QSpinBox*>("iterationLimit");
+    auto* patience = window.findChild<QSpinBox*>("patience");
+    criterionChoice->setCurrentIndex(2);
+    require(patience && patience->isEnabled());
+    patience->setValue(5);
+    limit->setValue(4);
+    run->click();
+    require(result->text().contains("iterations = 4; stop: Iteration limit"));
+    limit->setValue(30000);
     functionChoice->setCurrentIndex(1);
     method->setCurrentIndex(1);
     startX->setValue(0);

@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['_7eabstractarea_0',['~AbstractArea',['../class_abstract_area.html#ad9ee204332da1f6e018749901ad16d70',1,'AbstractArea']]],
-  ['_7eabstractfunction_1',['~AbstractFunction',['../class_abstract_function.html#a4be1708f3b38dad07ee4e8526003cdad',1,'AbstractFunction']]],
-  ['_7eabstractoptimizer_2',['~AbstractOptimizer',['../class_abstract_optimizer.html#ac80406db48f6afefbc50826e317e5061',1,'AbstractOptimizer']]],
-  ['_7eabstractstopcriterion_3',['~AbstractStopCriterion',['../class_abstract_stop_criterion.html#abedc22eca8097a6a278bc4c555551ac2',1,'AbstractStopCriterion']]]
+  ['update_0',['update',['../class_abstract_stop_criterion.html#a115b600dc871aa3e664daf533dcce6de',1,'AbstractStopCriterion::update()'],['../class_function_change_criterion.html#aa9cd879ed36f9cd293bc2e7f3210d645',1,'FunctionChangeCriterion::update()']]]
 ];

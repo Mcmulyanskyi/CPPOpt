@@ -18,6 +18,7 @@ OptimizationResult AbstractOptimizer::optimize(const AbstractFunction& function,
         state.prev_func = state.cur_func;
         state.best_func = state.cur_func;
         state.last_improvement = 0;
+        state.small_changes = 0;
         validateState();
         updateProjectedGradient(lr);
         std::vector<Point> trajectory{startPoint};
@@ -32,6 +33,7 @@ OptimizationResult AbstractOptimizer::optimize(const AbstractFunction& function,
                 state.last_improvement = state.iter;
             }
             trajectory.push_back(state.curPoint);
+            criterion.update(state);
             if (criterion.stop(state)) {
                 return {state.curPoint, state.cur_func, state.iter, criterion.name(), trajectory};
             }

@@ -130,7 +130,7 @@ Inheritance diagram for AbstractStopCriterion:</div>
  <div class="center">
   <img src="class_abstract_stop_criterion.png" usemap="#AbstractStopCriterion_map" alt=""/>
   <map id="AbstractStopCriterion_map" name="AbstractStopCriterion_map">
-<area href="class_function_change_criterion.html" title="Остановка при abs(f_k - f_(k-1)) &lt; tolerance после хотя бы одного шага." alt="FunctionChangeCriterion" shape="rect" coords="0,56,154,80"/>
+<area href="class_function_change_criterion.html" title="Остановка после patience шагов подряд с abs(f_k - f_(k-1)) &lt; tolerance." alt="FunctionChangeCriterion" shape="rect" coords="0,56,154,80"/>
 <area href="class_gradient_norm_criterion.html" title="Остановка при норме проецированного градиента меньше tolerance." alt="GradientNormCriterion" shape="rect" coords="164,56,318,80"/>
 <area href="class_no_improvement_criterion.html" title="Остановка после patience итераций без строгого улучшения лучшего значения." alt="NoImprovementCriterion" shape="rect" coords="328,56,482,80"/>
   </map>
@@ -146,6 +146,8 @@ virtual&#160;</td><td class="memItemRight"><b>~AbstractStopCriterion</b> ()=defa
 <tr class="memdesc:abedc22eca8097a6a278bc4c555551ac2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор интерфейса. <br /></td></tr>
 <tr class="memitem:a5ae2af6e15b230c7312f3448721d9944" id="r_a5ae2af6e15b230c7312f3448721d9944"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a5ae2af6e15b230c7312f3448721d9944">name</a> () const =0</td></tr>
 <tr class="memdesc:a5ae2af6e15b230c7312f3448721d9944"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текст причины остановки для результата.  <br /></td></tr>
+<tr class="memitem:a115b600dc871aa3e664daf533dcce6de" id="r_a115b600dc871aa3e664daf533dcce6de"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a115b600dc871aa3e664daf533dcce6de">update</a> (<a class="el" href="struct_state.html">State</a> &amp;) const</td></tr>
+<tr class="memdesc:a115b600dc871aa3e664daf533dcce6de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обновляет счётчики критерия один раз после каждого шага.  <br /></td></tr>
 <tr class="memitem:a077a9f13e37c517481ac2df4b72537a2" id="r_a077a9f13e37c517481ac2df4b72537a2"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a077a9f13e37c517481ac2df4b72537a2">stop</a> (const <a class="el" href="struct_state.html">State</a> &amp;opt_state) const =0</td></tr>
 <tr class="memdesc:a077a9f13e37c517481ac2df4b72537a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает true, если opt_state удовлетворяет критерию.  <br /></td></tr>
 </table>
@@ -209,6 +211,37 @@ virtual&#160;</td><td class="memItemRight"><b>~AbstractStopCriterion</b> ()=defa
 <p>Возвращает true, если opt_state удовлетворяет критерию. </p>
 
 <p>Implemented in <a class="el" href="class_function_change_criterion.html#abff8b6b0f8eadeb339cd0ceae5e21e07">FunctionChangeCriterion</a>, <a class="el" href="class_gradient_norm_criterion.html#a67f962630eb6050b992955cd08b661a8">GradientNormCriterion</a>, and <a class="el" href="class_no_improvement_criterion.html#a4a0465d2de37d7149a4309f709ce2db0">NoImprovementCriterion</a>.</p>
+
+</div>
+</div>
+<a id="a115b600dc871aa3e664daf533dcce6de" name="a115b600dc871aa3e664daf533dcce6de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a115b600dc871aa3e664daf533dcce6de">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void AbstractStopCriterion::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_state.html">State</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Обновляет счётчики критерия один раз после каждого шага. </p>
+
+<p>Reimplemented in <a class="el" href="class_function_change_criterion.html#aa9cd879ed36f9cd293bc2e7f3210d645">FunctionChangeCriterion</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_abstract_stop_criterion_8h_source.html#l00020">20</a> of file <a class="el" href="_abstract_stop_criterion_8h_source.html">AbstractStopCriterion.h</a>.</p>
 
 </div>
 </div>
